@@ -10,7 +10,7 @@ Requires Python 3.10 or newer.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -B -m batch_lab
 python -B -m batch_lab --batch-sizes 1 4 8 32 --fixed-chunk-size 2
@@ -45,16 +45,7 @@ The first candidate score is computed from the reduction as `12 + (sum - 1024) /
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    B[Batch size] --> P[Adaptive or fixed partition]
-    X[Identical input row] --> R[Scalar fp16 chunk reductions]
-    P --> R
-    R --> L[Near-tied toy logits]
-    L --> A[Greedy first token]
-    A --> G[Prefix grammar]
-    G --> J[JSON comparison]
-```
+![Batch-Invariant Inference Lab · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
