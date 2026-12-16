@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="625" height="806" viewBox="0 0 625 806" role="img" aria-labelledby="title description">
+  <title id="title">Batch-Invariant Inference Lab · Architecture and data flow</title>
+  <desc id="description">Batch size → Adaptive or fixed partition. Identical input row → Scalar fp16 chunk reductions. Adaptive or fixed partition → Scalar fp16 chunk reductions. Scalar fp16 chunk reductions → Near-tied toy logits. Near-tied toy logits → Greedy first token. Greedy first token → Prefix grammar. Prefix grammar → JSON comparison.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="623" height="804" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M153,68.3 C153,77.85 153,88.44 153,98.66" class="edge-bg"/><path d="M153,68.3 C153,77.85 153,88.44 153,98.66" class="edge"/><polygon class="arrow" points="156.61,98.48 153,108.78 149.4,98.48"/></g>
+    <g class="gray"><path d="M409.61,181.25 C395.06,192.41 378.57,205.06 362.98,217.01" class="edge-bg"/><path d="M409.61,181.25 C395.06,192.41 378.57,205.06 362.98,217.01" class="edge"/><polygon class="arrow" points="365.31,219.76 354.95,223.17 360.93,214.04"/></g>
+    <g class="gray"><path d="M196.39,181.25 C210.94,192.41 227.43,205.06 243.02,217.01" class="edge-bg"/><path d="M196.39,181.25 C210.94,192.41 227.43,205.06 243.02,217.01" class="edge"/><polygon class="arrow" points="245.07,214.04 251.05,223.17 240.69,219.76"/></g>
+    <g class="gray"><path d="M303,302.33 C303,312.05 303,322.64 303,332.8" class="edge-bg"/><path d="M303,302.33 C303,312.05 303,322.64 303,332.8" class="edge"/><polygon class="arrow" points="306.61,332.48 303,342.78 299.4,332.48"/></g>
+    <g class="gray"><path d="M303,415.29 C303,424.84 303,435.44 303,445.66" class="edge-bg"/><path d="M303,415.29 C303,424.84 303,435.44 303,445.66" class="edge"/><polygon class="arrow" points="306.61,445.47 303,455.77 299.4,445.47"/></g>
+    <g class="gray"><path d="M303,528.29 C303,537.84 303,548.44 303,558.66" class="edge-bg"/><path d="M303,528.29 C303,537.84 303,548.44 303,558.66" class="edge"/><polygon class="arrow" points="306.61,558.47 303,568.77 299.4,558.47"/></g>
+    <g class="gray"><path d="M303,641.29 C303,650.84 303,661.43 303,671.65" class="edge-bg"/><path d="M303,641.29 C303,650.84 303,661.43 303,671.65" class="edge"/><polygon class="arrow" points="306.61,671.47 303,681.77 299.4,671.47"/></g>
+    <g class="ink"><rect class="node" x="72" y="-0.01" width="162" height="68" rx="14"/><circle class="well" cx="103" cy="33.99" r="20"/><use xlink:href="#i-doc" transform="translate(89.8,20.79) scale(.55)"/><text x="174" y="39.99" class="main">Batch size</text></g>
+    <g class="blue"><rect class="node" x="0" y="112.99" width="306" height="68" rx="14"/><circle class="well" cx="31" cy="146.99" r="20"/><use xlink:href="#i-branch" transform="translate(17.8,133.79) scale(.55)"/><text x="174" y="152.99" class="main">Adaptive or fixed partition</text></g>
+    <g class="ink"><rect class="node" x="333" y="112.99" width="240" height="68" rx="14"/><circle class="well" cx="364" cy="146.99" r="20"/><use xlink:href="#i-doc" transform="translate(350.8,133.79) scale(.55)"/><text x="474" y="152.99" class="main">Identical input row</text></g>
+    <g class="green"><rect class="node" x="189.5" y="225.99" width="227" height="76" rx="14"/><circle class="well" cx="220.5" cy="263.99" r="20"/><use xlink:href="#i-grid" transform="translate(207.3,250.79) scale(.55)"/><text x="324" y="258.49" class="main">Scalar fp16 chunk</text><text x="324" y="281.49" class="main">reductions</text></g>
+    <g class="violet"><rect class="node" x="180" y="346.99" width="246" height="68" rx="14"/><circle class="well" cx="211" cy="380.99" r="20"/><use xlink:href="#i-tune" transform="translate(197.8,367.79) scale(.55)"/><text x="324" y="386.99" class="main">Near-tied toy logits</text></g>
+    <g class="green"><rect class="node" x="187" y="459.99" width="232" height="68" rx="14"/><circle class="well" cx="218" cy="493.99" r="20"/><use xlink:href="#i-grid" transform="translate(204.8,480.79) scale(.55)"/><text x="324" y="499.99" class="main">Greedy first token</text></g>
+    <g class="violet"><rect class="node" x="197.5" y="572.98" width="211" height="68" rx="14"/><circle class="well" cx="228.5" cy="606.98" r="20"/><use xlink:href="#i-loop" transform="translate(215.3,593.78) scale(.55)"/><text x="324" y="612.98" class="main">Prefix grammar</text></g>
+    <g class="ink"><rect class="node" x="187.5" y="685.98" width="231" height="68" rx="14"/><circle class="well" cx="218.5" cy="719.98" r="20"/><use xlink:href="#i-scale" transform="translate(205.3,706.78) scale(.55)"/><text x="324" y="725.98" class="main">JSON comparison</text></g>
+  </g>
+</svg>
