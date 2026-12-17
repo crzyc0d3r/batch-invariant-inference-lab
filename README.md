@@ -41,7 +41,7 @@ The second experiment always reduces the row `[1024, 0, 0.4, 0.4]`, explicitly r
 | Adaptive / 8 or 32 | 4 | 1024 | `New York City` |
 | Fixed / any positive size | 2 | 1025 | `Queens , New York` |
 
-The first candidate score is computed from the reduction as `12 + (sum - 1024) / 1024`; the other is `12 + 1 / 2048`. Scores use float64 so the deliberately small difference remains observable. Argmax is deterministic. A tiny hand-written prefix grammar then chooses each following token greedily. The two observed completions arise from the calculated first-token scores, with no random sampling.
+For reduction sum $`s`$, the two candidate scores are $`12+\frac{s-1024}{1024}`$ and $`12+\frac{1}{2048}`$. Scores use float64 so the deliberately small difference remains observable. Argmax is deterministic. A tiny hand-written prefix grammar then chooses each following token greedily. The two observed completions arise from the calculated first-token scores, with no random sampling.
 
 ## Architecture
 
